@@ -1,4 +1,4 @@
-# Hybrid DTMF Menu & Direct Extension IVR (`vm-menu_SRsEH-.tcl`)
+# Hybrid DTMF Menu & Direct Extension IVR (`vm-menu.tcl`)
 
 An advanced, 24/7-capable TCL IVR (Auto-Attendant) script for Cisco IOS and IOS-XE voice gateways (ISR, ASR, CSR 1000v / C8000v). It seamlessly combines **single-digit DTMF menu navigation** (`0`, `2–9`) with **multi-digit direct extension dialing** (`pattern(1..N)`), automatically isolating employee number prefixes from menu keys and applying differentiated day/night routing rules per department.
 
@@ -176,15 +176,15 @@ Store all shared system prompts in `bootflash:/ivr/prompts/`:
 
 ```cisco
 application
- ! --- Company Alpha: Hybrid Menu + 1xxx Extensions ---
- service ivr-menu-alpha bootflash:/ivr/vm-menu_SRsEH-.tcl
+ ! --- Company Alpha: Hybrid Menu + 2xxx Extensions ---
+ service ivr-menu-alpha bootflash:/ivr/vm-menu.tcl
   param name CompanyAlpha
   param operdn 1000
   param prefix 881
   param length 4
   param go2GCC 1
   param welcome bootflash:/ivr/prompts/alpha_welcome.au
-  param menu bootflash:/ivr/prompts/alpha_menu.au
+  **param menu bootflash:/ivr/prompts/alpha_menu.au**
   param pattern(1) 2...
  !
 !
