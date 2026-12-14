@@ -6,7 +6,7 @@ A production-ready TCL IVR (Auto-Attendant) script for Cisco IOS / IOS-XE voice 
 
 ## Core Capabilities
 
-* **Business Hours & Holiday Schedule:** Calculates local time (UTC+3 / Moscow time) to verify working hours (08:00–18:00), weekends, and hardcoded public holidays.
+* **Business Hours & Holiday Schedule:** Calculates local time (UTC+3) to verify working hours (08:00–18:00), weekends, and hardcoded public holidays.
 * **Digit-by-Digit Pattern Validation:** Evaluates each entered DTMF digit against Cisco-style number masks (e.g., `2...`, `3[0-5]..`) in real time. Invalid digits trigger an immediate error prompt without waiting for full extension length.
 * **Music on Hold (MoH) During Input:** Plays background hold music (`-background`) while prompting the caller to re-enter an extension.
 * **Caller ID (ANI) Display Name Spoofing:** Matches specific incoming mobile numbers (`leg_ani`) and overrides `displayInfo` (e.g., `Director(mobile)`, `Buhgalter(mobile)`) before bridging the call.
@@ -28,7 +28,7 @@ A production-ready TCL IVR (Auto-Attendant) script for Cisco IOS / IOS-XE voice 
 | `CheckCallersAndConnect` | Inspects `leg_ani` to set custom `callInfo(displayInfo)` labels for VIP numbers, then places the outbound call leg (`leg setup`). |
 | `CallIsConnect` | Evaluates outbound call setup status (`evt_status`). Transitions to `CALLACTIVE` on `ls_000` (answered); otherwise delegates to `HandleEmployeeCallFailure` or `HandleOperatorCallFailure`. |
 | `HandleEmployeeCallFailure` | Increments `currentTry`. Plays `noExist.au` (on `ls_020`) or `noAnswer.au`, returning to `TRYAGAIN` if attempts remain, or routing to `GoToOperator`. |
-| `HandleOperatorCallFailure` | If the local operator fails and `go2GCC` is enabled (`1`), plays `toGlobalCC.au` and routes to `globalCC` (`09048455`). Otherwise, plays `mailfunction.au` + `signal.au` and disconnects. |
+| `HandleOperatorCallFailure` | If the local operator fails and `go2GCC` is enabled (`1`), plays `toGlobalCC.au` and routes to `globalCC` (`5555555`). Otherwise, plays `mailfunction.au` + `signal.au` and disconnects. |
 | `GoToOperator` / `ConnectToLocalOperator` | Stops timers/media, plays `toOperator.au`, and dials `prefix + operdn`. |
 | `AbortCall` | Gracefully terminates the call session (`call close`). |
 
