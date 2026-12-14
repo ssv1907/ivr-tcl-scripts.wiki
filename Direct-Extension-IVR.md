@@ -1,4 +1,4 @@
-# Direct Extension Dialing IVR (`vm_V7J7Vk.tcl`)
+# Direct Extension Dialing IVR
 
 A production-ready TCL IVR (Auto-Attendant) script for Cisco IOS / IOS-XE voice gateways. It greets inbound callers, checks business hours and public holidays, collects extension digits with real-time regex pattern validation, and manages multi-tier failover to a local operator or backup call center.
 
