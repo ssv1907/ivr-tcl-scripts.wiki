@@ -118,12 +118,12 @@ Configure these parameters under the `application` -> `service` block in Cisco I
 ## Required Audio Prompts & Codec Rules
 
 > [!IMPORTANT]
-> **Strict Codec Requirement (`g711ulaw` Only):**
-> Cisco IOS TCL IVR media engine natively plays `.au` files encoded in **G.711 u-law**.
 >
 > 1. **All audio files MUST be recorded/converted strictly to G.711 u-law, 8 kHz, 8-bit, mono (`.au`).** Files in G.711 a-law, PCM, or MP3 will produce silence or cause media playback errors.
-> 2. **Every inbound `dial-peer` invoking these IVR services MUST explicitly enforce `codec g711ulaw`.** Do not use a multi-codec `voice-class codec` list on IVR dial-peers—if the SIP trunk negotiates `g711alaw` or `g729`, Cisco IOS will fail to transcode the local `.au` prompt stream and drop the call or play dead air.
-> 3. Great website for mp3 conversion to G711U [here](https://g711.org) 
+> 2. **Every inbound `dial-peer` invoking these IVR services MUST explicitly enforce `codec g711ulaw`.** Do not use a multi-codec `voice-class codec` list on IVR dial-peers, if the SIP trunk negotiates `g711alaw` or `g729`, Cisco IOS will fail to transcode the local `.au` prompt stream and drop the call or play dead air.
+> 3. To convert text to speech, I use [this free service](https://luvvoice.com), registration is not required, and it doesn’t provide any special advantages for creating a few phrases.
+> 4. Great free website for created in point 3 mp3 conversion to G711U [here](https://g711.org)
+
 
 Store all shared system prompts in `bootflash:/ivr/prompts/`:
 
