@@ -184,7 +184,7 @@ application
   param length 4
   param go2GCC 1
   param welcome bootflash:/ivr/prompts/alpha_welcome.au
-  **param menu bootflash:/ivr/prompts/alpha_menu.au**
+  param menu bootflash:/ivr/prompts/alpha_menu.au
   param pattern(1) 2...
  !
 !
