@@ -1,4 +1,4 @@
-# Direct Extension Dialing IVR (`vm_V7J7Vk.tcl`)
+# Direct Extension Dialing IVR (`vm.tcl`)
 
 A production-ready TCL IVR (Auto-Attendant) script for Cisco IOS and IOS-XE voice gateways (ISR, ASR, CSR 1000v / C8000v). It greets inbound callers, validates business hours and public holidays, collects extension digits with real-time regex validation, and manages multi-tier failover to a local operator or backup call center.
 
@@ -87,7 +87,7 @@ Because of this architecture:
   * **How:** Increments `currentTry`. Plays `noExist.au` if the gateway returned `ls_020` (unallocated number) or `noAnswer.au` for all other failures. If `currentTry <= maxTry`, transitions to `TRYAGAIN`; otherwise, escalates to `GoToOperator`.
 * **`HandleOperatorCallFailure`**
   * **What:** Last-resort failover when the local operator does not answer or is busy.
-  * **How:** Checks `go2GCC`. If set to `1`, plays `toGlobalCC.au` and dials the hardcoded backup call center (`09048455`). If `go2GCC == 0` (or if the backup CC also fails), plays `mailfunction.au` followed by `signal.au` and disconnects.
+  * **How:** Checks `go2GCC`. If set to `1`, plays `toGlobalCC.au` and dials the hardcoded backup call center (`09055555`). If `go2GCC == 0` (or if the backup CC also fails), plays `mailfunction.au` followed by `signal.au` and disconnects.
 ---
 
 ## CLI Configuration Parameters (`param`)
@@ -111,7 +111,7 @@ Configure these parameters under the `application` -> `service` block in Cisco I
 * **Public Holidays (`DD.MM`):** `01.01–08.01`, `23.02`, `08.03`, `01.05`, `09.05`, `12.06`, `04.11`
 * **Input Timeout (`waitingTime`):** `20` seconds (`timer t1`)
 * **Max Retry Attempts (`maxTry`):** `2`
-* **Backup Call Center (`globalCC`):** `09048455`
+* **Backup Call Center (`globalCC`):** `09055555`
 
 ---
 
@@ -123,6 +123,7 @@ Configure these parameters under the `application` -> `service` block in Cisco I
 >
 > 1. **All audio files MUST be recorded/converted strictly to G.711 u-law, 8 kHz, 8-bit, mono (`.au`).** Files in G.711 a-law, PCM, or MP3 will produce silence or cause media playback errors.
 > 2. **Every inbound `dial-peer` invoking these IVR services MUST explicitly enforce `codec g711ulaw`.** Do not use a multi-codec `voice-class codec` list on IVR dial-peers—if the SIP trunk negotiates `g711alaw` or `g729`, Cisco IOS will fail to transcode the local `.au` prompt stream and drop the call or play dead air.
+> 3. Great website for mp3 conversion to G711U [here](https://g711.org) 
 
 Store all shared system prompts in `bootflash:/ivr/prompts/`:
 
@@ -183,14 +184,14 @@ Store all shared system prompts in `bootflash:/ivr/prompts/`:
 
 ## Multi-Tenant Cisco IOS Configuration Example
 
-Because all company-specific parameters are supplied via CLI, **a single `.tcl` script file can serve multiple companies or branches simultaneously** without duplicating code.
+Because all company-specific parameters are supplied via CLI, **a single `.tcl` script file can serve multiple companies or branches simultaneously** without duplicating code. However, all the `pattern`\`s specified in the services must be achievable, check your dial plan to begin with.
 
 Below is a production configuration hosting **three independent companies** on the same voice gateway:
 
 ```cisco
 application
  ! --- Company Alpha: Main Office (4-digit extensions, GCC failover enabled) ---
- service ivr-company-a bootflash:/ivr/vm_V7J7Vk.tcl
+ service ivr-company-a bootflash:/ivr/vm.tcl
   param name CompanyAlpha
   param operdn 1000
   param prefix 881
@@ -201,7 +202,7 @@ application
   param pattern(2) 3[0-5]..
  !
  ! --- Company Beta: Regional Branch (3-digit extensions, GCC failover disabled) ---
- service ivr-company-b bootflash:/ivr/vm_V7J7Vk.tcl
+ service ivr-company-b bootflash:/ivr/vm.tcl
   param name CompanyBeta
   param operdn 500
   param prefix 882
@@ -212,7 +213,7 @@ application
   param pattern(2) 6[1-9].
  !
  ! --- Company C: Holding Subsidiary (5-digit extensions, single range mask) ---
- service ivr-company-c bootflash:/ivr/vm_V7J7Vk.tcl
+ service ivr-company-c bootflash:/ivr/vm.tcl
   param name CompanyGamma
   param operdn 70000
   param prefix 883
