@@ -9,7 +9,7 @@ An advanced, 24/7-capable TCL IVR (Auto-Attendant) script for Cisco IOS and IOS-
 1. **24/7 Menu Entry (`PlayWelcome`):** Unlike the basic script that disconnects immediately after hours, this script admits callers **24/7** into `TRYING` mode and plays a three-prompt chain (`welcome.au` + `takeNumberAndSecretary.au` + `menu.au`), allowing callers to reach 24/7 departments (e.g., buttons `2` and `6`) at night.
 2. **Automatic Prefix Isolation (`IsEmployeeStart` / `IsEmployeePrefix`):** Dynamically inspects the first digit of all CLI `pattern(X)` masks. If a pressed digit matches the leading digit of an employee extension mask (e.g., `1...`), the script collects all `length` digits; otherwise, it immediately triggers single-digit DTMF menu routing (`HandleMenuRouting`).
 3. **Granular Day/Night Routing Matrix (`HandleMenuRouting`):** Supports three distinct after-hours behaviors per menu option:
-   * **24/7 Active Destinations** (e.g., buttons `2` and `6` route to `0026835` / `0026817` day and night).
+   * **24/7 Active Destinations** (e.g., buttons `2` and `6` route to `1022835` / `1022617` day and night).
    * **Standard Office Hours (`08:00–20:00`)** — marker `"1"` plays `noWorkingTime.au` + `goodbye.au` after hours.
    * **Duty / Dispatch Services (`08:00–20:00`)** — marker `"2"` plays a dedicated `noWorkingTime0820.au` + `goodbye.au` prompt after hours.
 4. **Time-Aware Operator Timeout (`ConnectToLocalOperator`):** During working hours (`08:00–20:00`), a 20-second input timeout transfers the caller to the local secretary; after hours, it plays `noWorkingTime.au` + `goodbye.au` and disconnects cleanly.
@@ -22,11 +22,11 @@ An advanced, 24/7-capable TCL IVR (Auto-Attendant) script for Cisco IOS and IOS-
 * **`init` & `setCallVars`**
   * **What:** Initializes per-call state variables (`numbers(...)`), reads CLI parameters (`name`, `operdn`, `prefix`, `length`, `go2GCC`, `welcome`, `menu`, `pattern(1..N)`), and sets audio paths on `bootflash:`.
   * **Why:** Decouples business logic from company-specific numbers and prompts, allowing multiple companies to share one `.tcl` file.
-  * **How:** Uses `infotag` / `param read` to load numbered masks (`pattern(1)`...`pattern(N)`) into `numbers(savedPatternsList)` (with comma-separated fallback). Sets `globalCC` to `"09055555"` and adds the new `prompt(menu)` parameter plus `noWorkingTime0820.au`.
+  * **How:** Uses `infotag` / `param read` to load numbered masks (`pattern(1)`...`pattern(N)`) into `numbers(savedPatternsList)` (with comma-separated fallback). Sets `globalCC` to `"0905555"` and adds the new `prompt(menu)` parameter plus `noWorkingTime0820.au`.
 
 ### 2. Extended Business Hours & Holiday Engine (`08:00 – 20:00`)
 * **`getDate`**
-  * **What:** Calculates Moscow local time (`UTC+3`) in total minutes from midnight (`current_total_minutes`) and sets `workingTime` (`1` or `0`).
+  * **What:** Calculates local time (`UTC+3`) in total minutes from midnight (`current_total_minutes`) and sets `workingTime` (`1` or `0`).
   * **Why:** Evaluates exact minute boundaries (`480` min = `08:00`, `1200` min = `20:00`), weekends (`Saturday`, `Sunday`), and an expanded holiday calendar (`01.01–10.01`, `21.02–23.02`, `06.03–08.03`, `01.05–03.05`, `08.05–10.05`, `12.06–14.06`, `04.11`, `31.12`).
   * **How:** Unlike the basic script, `workingTime` does **not** block entry at `PlayWelcome`; instead, it acts as a decision flag inside `HandleMenuRouting`, `CheckDigitByDigit`, and `ConnectToLocalOperator`.
 
@@ -48,7 +48,7 @@ An advanced, 24/7-capable TCL IVR (Auto-Attendant) script for Cisco IOS and IOS-
   * **What:** Maps single-digit menu presses (`0`, `2–9`) to internal extensions or external numbers, applying day/night conditional logic (`workingTime`).
   * **How:**
     * Evaluates `switch $current_buffer` to pick either the daytime number or an after-hours action (`24/7 number`, marker `"1"` for standard office closure, or marker `"2"` for `08:00–20:00` duty closure).
-    * Automatically prepends `$numbers(prefix)` **only** when the target number's length equals `$numbers(lenToFix)` (e.g., 4-digit internal extensions like `2611` become `${prefix}2611`, while 7-digit external/service numbers like `0026835` are dialed as-is).
+    * Automatically prepends `$numbers(prefix)` **only** when the target number's length equals `$numbers(lenToFix)` (e.g., 4-digit internal extensions like `1311` become `${prefix}1311`, while 7-digit external/service numbers like `1022835` are dialed as-is).
 * **`CheckDigitByDigit`**
   * **What:** Central DTMF event handler (`ev_digit_end`).
   * **How:** Stops audio playback on the first digit (`current_len == 1`). If `IsEmployeePrefix` returns `1`, it waits until `lenToFix` digits are collected, validates against `ValidateCliPatterns`, blocks employee dialing if `workingTime == 0`, and connects via `CheckCallersAndConnect`. If `IsEmployeePrefix` returns `0`, it immediately delegates to `HandleMenuRouting`.
@@ -100,7 +100,7 @@ Configure these parameters under the `application` -> `service` section in Cisco
 * **Public Holidays (`DD.MM`):** `01.01–10.01`, `21.02–23.02`, `06.03–08.03`, `01.05–03.05`, `08.05–10.05`, `12.06–14.06`, `04.11`, `31.12`
 * **Input Timeout (`waitingTime`):** `20` seconds (`timer t1`)
 * **Max Retry Attempts (`maxTry`):** `2`
-* **Backup Call Center (`globalCC`):** `0026817`
+* **Backup Call Center (`globalCC`):** `0905555`
 
 ---
 
@@ -127,7 +127,7 @@ Store all shared system prompts in `bootflash:/ivr/prompts/`:
 | `bootflash:/ivr/prompts/noExist.au` | Played on invalid DTMF keys, mask mismatch, or `ls_020` unallocated number. |
 | `bootflash:/ivr/prompts/toSecretary.au` | Played before transferring to the local secretary/operator. |
 | `bootflash:/ivr/prompts/noAnswer.au` | Played when a dialed employee extension is busy or does not answer. |
-| `bootflash:/ivr/prompts/toGlobalCC.au` | Played before failover transfer to the backup call center (`0026817`). |
+| `bootflash:/ivr/prompts/toGlobalCC.au` | Played before failover transfer to the backup call center (`1022817`). |
 | `bootflash:/ivr/prompts/mailfunction.au` | Played on critical failure when both local operator and backup CC fail. |
 | `bootflash:/ivr/prompts/signal.au` | Follow-up tone played after `mailfunction.au` before disconnect. |
 
@@ -178,7 +178,7 @@ Store all shared system prompts in `bootflash:/ivr/prompts/`:
 
 ```cisco
 application
- ! --- Company Alpha: Hybrid Menu + 2xxx Extensions ---
+ ! --- Company Alpha: Hybrid Menu + 1xxx Extensions ---
  service ivr-menu-alpha bootflash:/ivr/vm-menu.tcl
   param name CompanyAlpha
   param operdn 1000
