@@ -71,7 +71,7 @@ Single-digit presses (`0`, `2–9`) are routed according to the day/night rules 
 | **`3`** | Routes to `1112` (`${prefix}2612`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
 | **`4`** | Routes to `1210` (`${prefix}2610`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
 | **`5`** | Routes to `1611` (`${prefix}2611`) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
-| **`6`** | Routes to `1022817` (24/7 line) | Routes to `1022835` (24/7 active) |
+| **`6`** | Routes to `1022835` (24/7 line) | Routes to `1022835` (24/7 active) |
 | **`7`** | Routes to `1313` (`${prefix}2613`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
 | **`8`** | Routes to `1258` (`${prefix}2558`) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
 | **`9`** | Routes to `1022835` (External / Dispatch) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
