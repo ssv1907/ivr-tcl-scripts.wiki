@@ -68,12 +68,12 @@ Single-digit presses (`0`, `2–9`) are routed according to the day/night rules 
 | :--- | :--- | :--- |
 | **`0`** | Routes to local operator (`operdn`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
 | **`2`** | Routes to `1022835` (24/7 line) | Routes to `1022835` (24/7 active) |
-| **`3`** | Routes to `2612` (`${prefix}2612`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
-| **`4`** | Routes to `2610` (`${prefix}2610`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
-| **`5`** | Routes to `2611` (`${prefix}2611`) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
+| **`3`** | Routes to `1112` (`${prefix}2612`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
+| **`4`** | Routes to `1210` (`${prefix}2610`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
+| **`5`** | Routes to `1611` (`${prefix}2611`) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
 | **`6`** | Routes to `1022817` (24/7 line) | Routes to `1022835` (24/7 active) |
-| **`7`** | Routes to `2613` (`${prefix}2613`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
-| **`8`** | Routes to `2558` (`${prefix}2558`) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
+| **`7`** | Routes to `1313` (`${prefix}2613`) | Plays `noWorkingTime.au` + `goodbye.au` -> Disconnect |
+| **`8`** | Routes to `1258` (`${prefix}2558`) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
 | **`9`** | Routes to `1022835` (External / Dispatch) | Plays `noWorkingTime0820.au` + `goodbye.au` -> Disconnect |
 | **Other** | Plays `noExist.au` -> Returns to `TRYAGAIN` | Plays `noExist.au` -> Returns to `TRYAGAIN` |
 
@@ -185,7 +185,7 @@ application
   param go2GCC 1
   param welcome bootflash:/ivr/prompts/alpha_welcome.au
   param menu bootflash:/ivr/prompts/alpha_menu.au
-  param pattern(1) 2...
+  param pattern(1) 1...
  !
 !
 ! --- Inbound Dial-Peers (Must explicitly enforce codec g711ulaw) ---
