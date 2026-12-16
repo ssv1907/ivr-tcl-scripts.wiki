@@ -87,7 +87,7 @@ Because of this architecture:
   * **How:** Increments `currentTry`. Plays `noExist.au` if the gateway returned `ls_020` (unallocated number) or `noAnswer.au` for all other failures. If `currentTry <= maxTry`, transitions to `TRYAGAIN`; otherwise, escalates to `GoToOperator`.
 * **`HandleOperatorCallFailure`**
   * **What:** Last-resort failover when the local operator does not answer or is busy.
-  * **How:** Checks `go2GCC`. If set to `1`, plays `toGlobalCC.au` and dials the hardcoded backup call center (`09055555`). If `go2GCC == 0` (or if the backup CC also fails), plays `mailfunction.au` followed by `signal.au` and disconnects.
+  * **How:** Checks `go2GCC`. If set to `1`, plays `toGlobalCC.au` and dials the hardcoded backup call center (`0905555`). If `go2GCC == 0` (or if the backup CC also fails), plays `mailfunction.au` followed by `signal.au` and disconnects.
 ---
 
 ## CLI Configuration Parameters (`param`)
@@ -100,7 +100,7 @@ Configure these parameters under the `application` -> `service` block in Cisco I
 | `operdn` | String | Yes | Local operator/receptionist extension number (without routing prefix). |
 | `prefix` | String | Yes | Dial-peer routing prefix prepended to all internal extensions and `operdn`. |
 | `length` | Integer | Yes | Exact number of digits expected for internal extensions (e.g., `3`, `4`, or `5`). |
-| `go2GCC` | `0` / `1` | Yes | Enables (`1`) or disables (`0`) failover to the backup global call center (`09048455`) if the local operator fails. |
+| `go2GCC` | `0`/`1` | Yes | Enables (`1`) or disables (`0`) failover to the backup global call center (`0905555`) if the local operator fails. |
 | `welcome` | Path | Yes | Full flash path to the company-specific welcome audio prompt. |
 | `pattern(1)` ... `pattern(N)` | String | Yes | Numbered Cisco extension masks for real-time validation (e.g., `2...`, `3[0-5]..`). |
 | `pattern` | String | Legacy | Optional comma-separated list of masks used only if `pattern(1)` is omitted. |
@@ -111,7 +111,7 @@ Configure these parameters under the `application` -> `service` block in Cisco I
 * **Public Holidays (`DD.MM`):** `01.01–08.01`, `23.02`, `08.03`, `01.05`, `09.05`, `12.06`, `04.11`
 * **Input Timeout (`waitingTime`):** `20` seconds (`timer t1`)
 * **Max Retry Attempts (`maxTry`):** `2`
-* **Backup Call Center (`globalCC`):** `09055555`
+* **Backup Call Center (`globalCC`):** `0905555`
 
 ---
 
